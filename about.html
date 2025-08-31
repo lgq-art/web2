@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队介绍 - 云梯书</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #canvas {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        /* 团队介绍页面特定样式 */
+        .hero-container {
+            overflow-x: hidden;
+            overflow-y: visible;
+        }
+        
+        .team-intro, .mission, .vision {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .team-intro h2, .mission h2, .vision h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2196F3;
+        }
+        
+        .mission h2, .vision h2 {
+            color: #4CAF50;
+            font-size: 24px;
+        }
+        
+        .team-intro p, .mission p, .vision p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* 团队成员 */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .member-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+            border-color: rgba(33, 150, 243, 0.5);
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .member-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .member-role {
+            font-size: 16px;
+            color: #2196F3;
+            margin-bottom: 15px;
+        }
+        
+        .member-bio {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        /* 使命愿景 */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-members {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="hero-container">
+        <!-- 技术线条背景 -->
+        <div class="tech-lines"></div>
+        
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo">
+                <img src="页面素材/1.png" alt="云梯书" style="width: 100px; height: 100px;"/>
+            </div>
+            <div class="logo-text"></div>
+        </div>
+        
+        <!-- 返回首页按钮 -->
+        <button class="back-button" onclick="window.location.href='index.html'">返回首页</button>
+        
+        <!-- 主内容 -->
+        <div class="content">
+            <h1 class="page-title">团队介绍</h1>
+            
+            <!-- 团队介绍 -->
+            <div class="team-intro">
+                <h2>关于我们</h2>
+                <p>云梯书团队成立于2024年，是一支致力于人工智能科普和教育的专业团队。我们由一群热爱技术、关注教育公平的学生组成。团队秉持"科技普惠，教育先行"的理念，通过开发AI科普课程、组织公益支教活动，为更多青少年提供接触前沿科技的机会，帮助他们开拓视野，培养创新思维和实践能力。</p>
+            </div>
+            
+            <!-- 团队成员 -->
+            <div class="team-members">
+                <div class="member-card">
+                    <img src="页面素材/13.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">李桂清</h3>
+                    <div class="member-role">团队负责人</div>
+                    <p class="member-bio">计算机科学博士，拥有10年AI研究经验，曾在知名科技公司担任高级研究员。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/11.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">周祉彧</h3>
+                    <div class="member-role">技术总监</div>
+                    <p class="member-bio">资深软件工程师，擅长机器学习算法和系统架构设计，参与过多个大型AI项目开发。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/10.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">张思远</h3>
+                    <div class="member-role">课程研发</div>
+                    <p class="member-bio">教育学硕士，前重点中学信息技术教师，拥有丰富的STEM教育经验。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/9.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">万鑫伟</h3>
+                    <div class="member-role">设计师</div>
+                    <p class="member-bio">UI/UX设计师，专注于教育类产品的用户体验设计，曾获多项设计奖项。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/8.png" style="width: 161px; height: 178px;"/>
+                    <h3 class="member-name">葛家欣</h3>
+                    <div class="member-role">市场经理</div>
+                    <p class="member-bio">市场营销专家，擅长教育科技产品推广，拥有丰富的行业资源和市场经验。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/7.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">陈振旭</h3>
+                    <div class="member-role">研究员</div>
+                    <p class="member-bio">AI算法研究员，专注于自然语言处理和计算机视觉领域的应用研究。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/6.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">杨瀚钦</h3>
+                    <div class="member-role">后端工程师</div>
+                    <p class="member-bio">全栈开发工程师，精通云服务架构和大规模数据处理系统的设计与实现。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/5.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">陈俊霖</h3>
+                    <div class="member-role">前端开发</div>
+                    <p class="member-bio">资深前端工程师，擅长构建高性能、响应式的用户界面和交互体验。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/4.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">孙梦</h3>
+                    <div class="member-role">数据分析师</div>
+                    <p class="member-bio">数据科学专家，专注于教育数据分析和学习行为模式挖掘，助力个性化学习。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/3.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">胡兴宇</h3>
+                    <div class="member-role">教育顾问</div>
+                    <p class="member-bio">教育心理学专家，为课程设计提供理论支持，关注青少年认知发展与学习规律。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/14.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">张鹏源</h3>
+                    <div class="member-role">指导学长</div>
+                    <p class="member-bio">科普作家，擅长将复杂的技术概念转化为通俗易懂的内容，激发青少年学习兴趣。</p>
+                </div>
+                
+                <div class="member-card">
+                    <img src="页面素材/12.png" style="width: 106px; height: 178px;"/>
+                    <h3 class="member-name">李莉</h3>
+                    <div class="member-role">指导老师</div>
+                    <p class="member-bio">教育科技产品运营专家，拥有丰富的用户增长和社区运营经验，专注于产品价值传播。</p>
+                </div>
+            </div>
+            
+            <!-- 使命愿景 -->
+            <div class="mission-vision">
+                <div class="mission">
+                    <h2>我们的使命</h2>
+                    <p>通过人工智能技术的普及，缩小教育资源差距，让每一个孩子都能接触到前沿科技知识，培养他们的创新能力和科技素养。</p>
+                </div>
+                
+                <div class="vision">
+                    <h2>我们的愿景</h2>
+                    <p>成为中国领先的AI科普教育机构，通过持续创新和努力，让科技教育普惠更多青少年，为未来的科技创新培养后备力量。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 粒子漩涡特效代码
+        function project3D(x,y,z,vars){
+            var p,d;
+            x-=vars.camX;
+            y-=vars.camY-8;
+            z-=vars.camZ;
+            p=Math.atan2(x,z);
+            d=Math.sqrt(x*x+z*z);
+            x=Math.sin(p-vars.yaw)*d;
+            z=Math.cos(p-vars.yaw)*d;
+            p=Math.atan2(y,z);
+            d=Math.sqrt(y*y+z*z);
+            y=Math.sin(p-vars.pitch)*d;
+            z=Math.cos(p-vars.pitch)*d;
+            var rx1=-1000;
+            var ry1=1;
+            var rx2=1000;
+            var ry2=1;
+            var rx3=0;
+            var ry3=0;
+            var rx4=x;
+            var ry4=z;
+            var uc=(ry4-ry3)*(rx2-rx1)-(rx4-rx3)*(ry2-ry1);
+            var ua=((rx4-rx3)*(ry1-ry3)-(ry4-ry3)*(rx1-rx3))/uc;
+            var ub=((rx2-rx1)*(ry1-ry3)-(ry2-ry1)*(rx1-rx3))/uc;
+            if(!z)z=0.000000001;
+            if(ua>0&&ua<1&&ub>0&&ub<1){
+                return {
+                    x:vars.cx+(rx1+ua*(rx2-rx1))*vars.scale,
+                    y:vars.cy+y/z*vars.scale,
+                    d:(x*x+y*y+z*z)
+                };
+            }else{
+                return { d:-1 };
+            }
+        }
+        function elevation(x,y,z){
+            var dist = Math.sqrt(x*x+y*y+z*z);
+            if(dist && z/dist>=-1 && z/dist <=1) return Math.acos(z / dist);
+            return 0.00000001;
+        }
+        function rgb(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*16);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*16);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*16);
+            return "#"+r.toString(16)+g.toString(16)+b.toString(16);
+        }
+        function interpolateColors(RGB1,RGB2,degree){
+            var w2=degree;
+            var w1=1-w2;
+            return [w1*RGB1[0]+w2*RGB2[0],w1*RGB1[1]+w2*RGB2[1],w1*RGB1[2]+w2*RGB2[2]];
+        }
+        function rgbArray(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*256);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*256);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*256);
+            return [r, g, b];
+        }
+        function colorString(arr){
+            var r = parseInt(arr[0]);
+            var g = parseInt(arr[1]);
+            var b = parseInt(arr[2]);
+            return "#"+("0" + r.toString(16) ).slice (-2)+("0" + g.toString(16) ).slice (-2)+("0" + b.toString(16) ).slice (-2);
+        }
+        function process(vars){
+            if(vars.points.length<vars.initParticles) for(var i=0;i<5;++i) spawnParticle(vars);
+            var p,d,t;
+            
+            p = Math.atan2(vars.camX, vars.camZ);
+            d = Math.sqrt(vars.camX * vars.camX + vars.camZ * vars.camZ);
+            d -= Math.sin(vars.frameNo / 80) / 25;
+            t = Math.cos(vars.frameNo / 300) / 165;
+            vars.camX = Math.sin(p + t) * d;
+            vars.camZ = Math.cos(p + t) * d;
+            vars.camY = -Math.sin(vars.frameNo / 220) * 15;
+            vars.yaw = Math.PI + p + t;
+            vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+            
+            var t;
+            for(var i=0;i<vars.points.length;++i){
+                
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                d=Math.sqrt(x*x+z*z)/1.0075;
+                t=.1/(1+d*d/5);
+                p=Math.atan2(x,z)+t;
+                vars.points[i].x=Math.sin(p)*d;
+                vars.points[i].z=Math.cos(p)*d;
+                vars.points[i].y+=vars.points[i].vy*t*((Math.sqrt(vars.distributionRadius)-d)*2);
+                if(vars.points[i].y>vars.vortexHeight/2 || d<.25){
+                    vars.points.splice(i,1);
+                    spawnParticle(vars);
+                }
+            }
+        }
+        function drawFloor(vars){
+            
+            var x,y,z,d,point,a;
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y-d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(d/26-vars.frameNo/40),[0,128,32],.5+Math.sin(d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+            vars.ctx.fillStyle = "#82f";
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = -vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y+d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(-d/26-vars.frameNo/40),[32,0,128],.5+Math.sin(-d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+        }
+        function sortFunction(a,b){
+            return b.dist-a.dist;
+        }
+        function draw(vars){
+            vars.ctx.globalAlpha=.15;
+            vars.ctx.fillStyle="#000";
+            vars.ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawFloor(vars);
+            
+            var point,x,y,z,a;
+            for(var i=0;i<vars.points.length;++i){
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                point=project3D(x,y,z,vars);
+                if(point.d != -1){
+                    vars.points[i].dist=point.d;
+                    size=1+vars.points[i].radius/(1+point.d);
+                    d=Math.abs(vars.points[i].y);
+                    a = .8 - Math.pow(d / (vars.vortexHeight/2), 1000) * .8;
+                    vars.ctx.globalAlpha=a>=0&&a<=1?a:0;
+                    vars.ctx.fillStyle=rgb(vars.points[i].color);
+                    if(point.x>-1&&point.x<vars.canvas.width&&point.y>-1&&point.y<vars.canvas.height)vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                }
+            }
+            vars.points.sort(sortFunction);
+        }
+        function spawnParticle(vars){
+         
+            var p,ls;
+            pt={};
+            p=Math.PI*2*Math.random();
+            ls=Math.sqrt(Math.random()*vars.distributionRadius);
+            pt.x=Math.sin(p)*ls;
+            pt.y=-vars.vortexHeight/2;
+            pt.vy=vars.initV/20+Math.random()*vars.initV;
+            pt.z=Math.cos(p)*ls;
+            pt.radius=200+800*Math.random();
+            pt.color=pt.radius/1000+vars.frameNo/250;
+            vars.points.push(pt);
+        }
+        function frame(vars) {
+            if(vars === undefined){
+                var vars={};
+                vars.canvas = document.querySelector("canvas");
+                vars.ctx = vars.canvas.getContext("2d");
+                vars.canvas.width = document.body.clientWidth;
+                vars.canvas.height = document.body.clientHeight;
+                window.addEventListener("resize", function(){
+                    vars.canvas.width = document.body.clientWidth;
+                    vars.canvas.height = document.body.clientHeight;
+                    vars.cx=vars.canvas.width/2;
+                    vars.cy=vars.canvas.height/2;
+                }, true);
+                vars.frameNo=0;
+         
+                vars.camX = 0;
+                vars.camY = 0;
+                vars.camZ = -14;
+                vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+                vars.yaw = 0;
+                vars.cx=vars.canvas.width/2;
+                vars.cy=vars.canvas.height/2;
+                vars.bounding=10;
+                vars.scale=500;
+                vars.floor=26.5;
+         
+                vars.points=[];
+                vars.initParticles=700;
+                vars.initV=.01;
+                vars.distributionRadius=800;
+                vars.vortexHeight=25;
+            }
+            vars.frameNo++;
+            requestAnimationFrame(function() {
+                frame(vars);
+            });
+            process(vars);
+            draw(vars);
+        }
+        // 页面加载后启动特效
+        document.addEventListener('DOMContentLoaded', function() {
+            frame();
+        });
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const memberCards = document.querySelectorAll('.member-card');
+            const sections = document.querySelectorAll('.team-intro, .mission, .vision');
+            
+            // 成员卡片动画
+            memberCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 150);
+            });
+            
+            // 区块动画
+            sections.forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        section.style.transition = 'all 0.6s ease';
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, 100);
+                }, 800 + index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

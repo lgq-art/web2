@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 云梯书</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'STXingkai', '华文行楷', 'STKaiti', '华文楷体', 'STCaiyun', '华文彩云', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0a0a16 0%, #1a1a36 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        #canvas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .hero-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        /* 背景科技元素 */
+        .hero-container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(76, 175, 80, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 30%, rgba(33, 150, 243, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(156, 39, 176, 0.1) 0%, transparent 25%);
+            z-index: 1;
+        }
+        
+        /* 技术线条 */
+        .tech-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0.3;
+        }
+        
+        .tech-lines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(100, 200, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(100, 200, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        /* Logo容器 */
+        .logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 主内容 */
+        .content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 40px;
+        }
+        
+        /* 标题 */
+        .page-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(90deg, #4CAF50, #2196F3, #9C27B0, #4CAF50);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 联系信息 */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2196F3;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(33, 150, 243, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .info-content {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            color: white;
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'STXingkai', '华文行楷', 'STKaiti', '华文楷体', 'STCaiyun', '华文彩云', 'Microsoft YaHei', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+        
+        /* 社交媒体 */
+        .social-media {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-link:hover {
+            background: rgba(33, 150, 243, 0.3);
+            border-color: rgba(33, 150, 243, 0.5);
+            transform: translateY(-3px);
+        }
+        
+        /* 地图 */
+        .map-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 50px;
+        }
+        
+        .map {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.1) 60%, transparent 60%);
+            background-size: 100px 100px;
+            animation: moveMap 20s linear infinite;
+        }
+        
+        @keyframes moveMap {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* 返回首页按钮 */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(33, 150, 243, 0.3);
+            border: 1px solid rgba(33, 150, 243, 0.5);
+            border-radius: 30px;
+            color: white;
+            font-family: 'STXingkai', '华文行楷', 'STKaiti', '华文楷体', 'STCaiyun', '华文彩云', 'Microsoft YaHei', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            background: rgba(33, 150, 243, 0.5);
+            box-shadow: 0 0 15px rgba(33, 150, 243, 0.5);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+        }
+        
+        /* 粒子爆发特效 */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        /* 外环气泡特效 */
+        .outer-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .outer-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="hero-container">
+        <!-- 技术线条背景 -->
+        <div class="tech-lines"></div>
+        
+        <!-- 粒子爆发特效画布 -->
+        <canvas id="particles-canvas"></canvas>
+        
+        <!-- 外环气泡特效容器 -->
+        <div class="outer-bubbles"></div>
+        
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo">
+                <img src="页面素材/1.png" alt="云梯书" style="width: 100px; height: 100px;"/>
+            </div>
+            <div class="logo-text"></div>
+        </div>
+        
+        <!-- 返回首页按钮 -->
+        <button class="back-button" onclick="window.location.href='index.html'">返回首页</button>
+        
+        <!-- 主内容 -->
+        <div class="content">
+            <h1 class="page-title">联系我们</h1>
+            
+            <!-- 联系信息和表单 -->
+            <div class="contact-container">
+                <!-- 联系信息 -->
+                <div class="contact-info">
+                    <h2 class="section-title">联系信息</h2>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11C13.66 11 15 9.66 15 8C15 6.34 13.66 5 12 5C10.34 5 9 6.34 9 8C9 9.66 10.34 11 12 11Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">地址</div>
+                            <div class="info-value">北京市海淀区北京科技大学</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4H20C20.5304 4 21.0391 4.21071 21.4142 4.58579C21.7893 4.96086 22 5.46957 22 6V18C22 18.5304 21.7893 19.0391 21.4142 19.4142C21.0391 19.7893 20.5304 20 20 20H4C3.46957 20 2.96086 19.7893 2.58579 19.4142C2.21071 19.0391 2 18.5304 2 18V6C2 5.46957 2.21071 4.96086 2.58579 4.58579C2.96086 4.21071 3.46957 4 4 4Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 6L12 13L2 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">邮箱</div>
+                            <div class="info-value">2474653342@qq.com</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 1.5H8.5C7.39543 1.5 6.5 2.39543 6.5 3.5V20.5C6.5 21.6046 7.39543 22.5 8.5 22.5H15.5C16.6046 22.5 17.5 21.6046 17.5 20.5V3.5C17.5 2.39543 16.6046 1.5 15.5 1.5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 18H12.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 2H15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">电话</div>
+                            <div class="info-value">13868063042</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 社交媒体 -->
+                    <div class="social-media">
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L14.5 9H22L16 14L18.5 21L12 16L5.5 21L8 14L2 9H9.5L12 2Z" fill="white"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 3V21H19V3H5Z" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5 12H19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 3V21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="none" stroke="white" stroke-width="2"/>
+                                <path d="M8 12L12 16L16 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- 二维码 -->
+                    <div class="qrcode-section" style="margin-top: 30px;">
+                        <h3 style="font-size: 16px; color: #2196F3; margin-bottom: 15px;">二维码</h3>
+                        <div style="display: flex; gap: 20px; justify-content: center;">
+                            <div style="text-align: center;">
+                                <img src="页面素材/40.png" alt="二维码0" style="width: 100px; height: 100px; border-radius: 8px;"/>
+                                <p style="margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.7);">官方网站</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <img src="页面素材/41.jpg" alt="二维码1" style="width: 100px; height: 100px; border-radius: 8px;"/>
+                                <p style="margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.7);">扫描联系我们</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <img src="页面素材/42.jpg" alt="二维码2" style="width: 100px; height: 100px; border-radius: 8px;"/>
+                                <p style="margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.7);">关注我们</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div class="contact-form">
+                    <h2 class="section-title">发送消息</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">主题</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">消息</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">发送消息</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 地图 -->
+            <div class="map-container">
+                <div class="map">
+                    <div style="z-index: 1;">北京市海淀区北京科技大学</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactInfo = document.querySelector('.contact-info');
+            const contactForm = document.querySelector('.contact-form');
+            const mapContainer = document.querySelector('.map-container');
+            
+            // 联系信息动画
+            contactInfo.style.opacity = '0';
+            contactInfo.style.transform = 'translateX(-50px)';
+            
+            setTimeout(() => {
+                contactInfo.style.transition = 'all 0.8s ease';
+                contactInfo.style.opacity = '1';
+                contactInfo.style.transform = 'translateX(0)';
+            }, 300);
+            
+            // 联系表单动画
+            contactForm.style.opacity = '0';
+            contactForm.style.transform = 'translateX(50px)';
+            
+            setTimeout(() => {
+                contactForm.style.transition = 'all 0.8s ease';
+                contactForm.style.opacity = '1';
+                contactForm.style.transform = 'translateX(0)';
+            }, 500);
+            
+            // 地图动画
+            mapContainer.style.opacity = '0';
+            mapContainer.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                mapContainer.style.transition = 'all 0.8s ease';
+                mapContainer.style.opacity = '1';
+                mapContainer.style.transform = 'translateY(0)';
+            }, 800);
+            
+            // 表单提交处理
+            const contactFormElement = document.getElementById('contactForm');
+            contactFormElement.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 模拟表单提交
+                const submitBtn = document.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '发送中...';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = '发送成功！';
+                    submitBtn.style.background = '#4CAF50';
+                    
+                    // 重置表单
+                    contactFormElement.reset();
+                    
+                    // 恢复按钮状态
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.style.background = '';
+                    }, 3000);
+                }, 2000);
+            });
+            
+            // 初始化粒子爆发特效
+            initParticlesExplosion();
+            
+            // 初始化外环气泡特效
+            initOuterBubbles();
+        });
+        
+        // 粒子爆发特效函数
+        function initParticlesExplosion() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置canvas尺寸
+            function setCanvasSize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            setCanvasSize();
+            window.addEventListener('resize', setCanvasSize);
+            
+            // 粒子数组
+            let particles = [];
+            const particleCount = 150;
+            
+            // 创建粒子爆发
+            function createExplosion(x, y) {
+                // 清空当前粒子
+                particles = [];
+                
+                // 创建新的爆发粒子
+                for (let i = 0; i < particleCount; i++) {
+                    // 随机角度和速度
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5 + 2;
+                    const size = Math.random() * 4 + 2;
+                    
+                    // 随机颜色（使用网站主题色）
+                    const colors = ['#4CAF50', '#2196F3', '#9C27B0', '#FFC107'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // 添加粒子
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: size,
+                        color: color,
+                        alpha: 1,
+                        decay: Math.random() * 0.02 + 0.01
+                    });
+                }
+            }
+            
+            // 动画循环
+            function animate() {
+                // 清空画布
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // 更新和绘制粒子
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    
+                    // 更新位置
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    
+                    // 应用重力
+                    p.vy += 0.05;
+                    
+                    // 衰减透明度
+                    p.alpha -= p.decay;
+                    
+                    // 绘制粒子
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                // 移除已经消失的粒子
+                particles = particles.filter(p => p.alpha > 0);
+                
+                // 继续动画
+                requestAnimationFrame(animate);
+            }
+            
+            // 启动动画
+            animate();
+            
+            // 初始爆发
+            setTimeout(() => {
+                createExplosion(canvas.width / 2, canvas.height / 2);
+            }, 1000);
+            
+            // 定期触发新的爆发
+            setInterval(() => {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                createExplosion(x, y);
+            }, 8000);
+            
+            // 点击屏幕触发爆发
+            document.addEventListener('click', (e) => {
+                createExplosion(e.clientX, e.clientY);
+            });
+        }
+        
+        // 外环气泡特效函数
+        function initOuterBubbles() {
+            const container = document.querySelector('.outer-bubbles');
+            const bubbleCount = 8;
+            const radius = Math.min(window.innerWidth, window.innerHeight) * 0.3;
+            
+            // 创建外环气泡
+            for (let i = 0; i < bubbleCount; i++) {
+                const angle = (i / bubbleCount) * Math.PI * 2;
+                createOuterBubble(container, angle, i);
+            }
+            
+            function createOuterBubble(container, angle, index) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('outer-bubble');
+                
+                // 设置气泡大小
+                const size = Math.random() * 60 + 40;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // 计算初始位置
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                const radius = Math.min(window.innerWidth, window.innerHeight) * 0.4;
+                
+                // 设置初始位置
+                bubble.style.left = `${centerX + Math.cos(angle) * radius - size / 2}px`;
+                bubble.style.top = `${centerY + Math.sin(angle) * radius - size / 2}px`;
+                
+                // 设置动画
+                const duration = Math.random() * 20 + 20;
+                bubble.style.transition = `transform ${duration}s linear infinite`;
+                
+                // 创建顺时针旋转动画
+                bubble.style.transform = `rotate(0deg)`;
+                
+                // 添加到容器
+                container.appendChild(bubble);
+                
+                // 启动旋转动画
+                setTimeout(() => {
+                    bubble.style.transform = `rotate(360deg)`;
+                }, 100);
+                
+                // 动画结束后重新创建
+                bubble.addEventListener('transitionend', () => {
+                    bubble.style.transform = `rotate(0deg)`;
+                    // 重新开始动画
+                    setTimeout(() => {
+                        bubble.style.transform = `rotate(360deg)`;
+                    }, 10);
+                });
+            }
+            
+            // 窗口调整时重新计算气泡位置
+            window.addEventListener('resize', () => {
+                // 清空现有气泡
+                container.innerHTML = '';
+                
+                // 重新创建气泡
+                for (let i = 0; i < bubbleCount; i++) {
+                    const angle = (i / bubbleCount) * Math.PI * 2;
+                    createOuterBubble(container, angle, i);
+                }
+            });
+        }
+        
+        // 粒子漩涡特效代码
+        function project3D(x,y,z,vars){
+            var p,d;
+            x-=vars.camX;
+            y-=vars.camY-8;
+            z-=vars.camZ;
+            p=Math.atan2(x,z);
+            d=Math.sqrt(x*x+z*z);
+            x=Math.sin(p-vars.yaw)*d;
+            z=Math.cos(p-vars.yaw)*d;
+            p=Math.atan2(y,z);
+            d=Math.sqrt(y*y+z*z);
+            y=Math.sin(p-vars.pitch)*d;
+            z=Math.cos(p-vars.pitch)*d;
+            var rx1=-1000;
+            var ry1=1;
+            var rx2=1000;
+            var ry2=1;
+            var rx3=0;
+            var ry3=0;
+            var rx4=x;
+            var ry4=z;
+            var uc=(ry4-ry3)*(rx2-rx1)-(rx4-rx3)*(ry2-ry1);
+            var ua=((rx4-rx3)*(ry1-ry3)-(ry4-ry3)*(rx1-rx3))/uc;
+            var ub=((rx2-rx1)*(ry1-ry3)-(ry2-ry1)*(rx1-rx3))/uc;
+            if(!z)z=0.000000001;
+            if(ua>0&&ua<1&&ub>0&&ub<1){
+                return {
+                    x:vars.cx+(rx1+ua*(rx2-rx1))*vars.scale,
+                    y:vars.cy+y/z*vars.scale,
+                    d:(x*x+y*y+z*z)
+                };
+            }else{
+                return { d:-1 };
+            }
+        }
+        function elevation(x,y,z){
+            var dist = Math.sqrt(x*x+y*y+z*z);
+            if(dist && z/dist>=-1 && z/dist <=1) return Math.acos(z / dist);
+            return 0.00000001;
+        }
+        function rgb(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*16);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*16);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*16);
+            return "#"+r.toString(16)+g.toString(16)+b.toString(16);
+        }
+        function interpolateColors(RGB1,RGB2,degree){
+            var w2=degree;
+            var w1=1-w2;
+            return [w1*RGB1[0]+w2*RGB2[0],w1*RGB1[1]+w2*RGB2[1],w1*RGB1[2]+w2*RGB2[2]];
+        }
+        function rgbArray(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*256);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*256);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*256);
+            return [r, g, b];
+        }
+        function colorString(arr){
+            var r = parseInt(arr[0]);
+            var g = parseInt(arr[1]);
+            var b = parseInt(arr[2]);
+            return "#"+("0" + r.toString(16) ).slice (-2)+("0" + g.toString(16) ).slice (-2)+("0" + b.toString(16) ).slice (-2);
+        }
+        function process(vars){
+            if(vars.points.length<vars.initParticles) for(var i=0;i<5;++i) spawnParticle(vars);
+            var p,d,t;
+            
+            p = Math.atan2(vars.camX, vars.camZ);
+            d = Math.sqrt(vars.camX * vars.camX + vars.camZ * vars.camZ);
+            d -= Math.sin(vars.frameNo / 80) / 25;
+            t = Math.cos(vars.frameNo / 300) / 165;
+            vars.camX = Math.sin(p + t) * d;
+            vars.camZ = Math.cos(p + t) * d;
+            vars.camY = -Math.sin(vars.frameNo / 220) * 15;
+            vars.yaw = Math.PI + p + t;
+            vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+            
+            var t;
+            for(var i=0;i<vars.points.length;++i){
+                
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                d=Math.sqrt(x*x+z*z)/1.0075;
+                t=.1/(1+d*d/5);
+                p=Math.atan2(x,z)+t;
+                vars.points[i].x=Math.sin(p)*d;
+                vars.points[i].z=Math.cos(p)*d;
+                vars.points[i].y+=vars.points[i].vy*t*((Math.sqrt(vars.distributionRadius)-d)*2);
+                if(vars.points[i].y>vars.vortexHeight/2 || d<.25){
+                    vars.points.splice(i,1);
+                    spawnParticle(vars);
+                }
+            }
+        }
+        function drawFloor(vars){
+            
+            var x,y,z,d,point,a;
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y-d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(d/26-vars.frameNo/40),[0,128,32],.5+Math.sin(d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+            vars.ctx.fillStyle = "#82f";
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = -vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y+d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(-d/26-vars.frameNo/40),[32,0,128],.5+Math.sin(-d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+        }
+        function sortFunction(a,b){
+            return b.dist-a.dist;
+        }
+        function draw(vars){
+            vars.ctx.globalAlpha=.15;
+            vars.ctx.fillStyle="#000";
+            vars.ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawFloor(vars);
+            
+            var point,x,y,z,a;
+            for(var i=0;i<vars.points.length;++i){
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                point=project3D(x,y,z,vars);
+                if(point.d != -1){
+                    vars.points[i].dist=point.d;
+                    size=1+vars.points[i].radius/(1+point.d);
+                    d=Math.abs(vars.points[i].y);
+                    a = .8 - Math.pow(d / (vars.vortexHeight/2), 1000) * .8;
+                    vars.ctx.globalAlpha=a>=0&&a<=1?a:0;
+                    vars.ctx.fillStyle=rgb(vars.points[i].color);
+                    if(point.x>-1&&point.x<vars.canvas.width&&point.y>-1&&point.y<vars.canvas.height)vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                }
+            }
+            vars.points.sort(sortFunction);
+        }
+        function spawnParticle(vars){
+         
+            var p,ls;
+            pt={};
+            p=Math.PI*2*Math.random();
+            ls=Math.sqrt(Math.random()*vars.distributionRadius);
+            pt.x=Math.sin(p)*ls;
+            pt.y=-vars.vortexHeight/2;
+            pt.vy=vars.initV/20+Math.random()*vars.initV;
+            pt.z=Math.cos(p)*ls;
+            pt.radius=200+800*Math.random();
+            pt.color=pt.radius/1000+vars.frameNo/250;
+            vars.points.push(pt);
+        }
+        function frame(vars) {
+            if(vars === undefined){
+                var vars={};
+                vars.canvas = document.querySelector("canvas");
+                vars.ctx = vars.canvas.getContext("2d");
+                vars.canvas.width = document.body.clientWidth;
+                vars.canvas.height = document.body.clientHeight;
+                window.addEventListener("resize", function(){
+                    vars.canvas.width = document.body.clientWidth;
+                    vars.canvas.height = document.body.clientHeight;
+                    vars.cx=vars.canvas.width/2;
+                    vars.cy=vars.canvas.height/2;
+                }, true);
+                vars.frameNo=0;
+         
+                vars.camX = 0;
+                vars.camY = 0;
+                vars.camZ = -14;
+                vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+                vars.yaw = 0;
+                vars.cx=vars.canvas.width/2;
+                vars.cy=vars.canvas.height/2;
+                vars.bounding=10;
+                vars.scale=500;
+                vars.floor=26.5;
+         
+                vars.points=[];
+                vars.initParticles=700;
+                vars.initV=.01;
+                vars.distributionRadius=800;
+                vars.vortexHeight=25;
+            }
+            vars.frameNo++;
+            requestAnimationFrame(function() {
+                frame(vars);
+            });
+            process(vars);
+            draw(vars);
+        }
+        // 页面加载后启动特效
+        document.addEventListener('DOMContentLoaded', function() {
+            frame();
+        });
+    </script>
+</body>
+</html>

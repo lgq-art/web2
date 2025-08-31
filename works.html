@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生作品 - 云梯书</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 粒子漩涡特效基础样式 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        #canvas {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* 学生作品页面特定样式 */
+        
+        /* 作品分类 */
+        .work-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: white;
+            font-size: 14px;
+            font-family: 'STXingkai', '华文行楷', 'STKaiti', '华文楷体', 'STCaiyun', '华文彩云', 'Microsoft YaHei', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(33, 150, 243, 0.3);
+            border-color: rgba(33, 150, 243, 0.5);
+            box-shadow: 0 0 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        /* 作品网格 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .work-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+            border-color: rgba(33, 150, 243, 0.5);
+        }
+        
+        .work-image {
+            width: 100%;
+            padding-bottom: 75%; /* 4:3 比例 */
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .work-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 0.2; }
+            100% { transform: scale(0.5); opacity: 0.5; }
+        }
+        
+        .work-content {
+            padding: 20px;
+        }
+        
+        .work-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .work-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .work-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+        
+        .view-details {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(33, 150, 243, 0.3);
+            border: 1px solid rgba(33, 150, 243, 0.5);
+            border-radius: 30px;
+            color: white;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .view-details:hover {
+            background: rgba(33, 150, 243, 0.5);
+            box-shadow: 0 0 15px rgba(33, 150, 243, 0.3);
+        }
+        
+
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="hero-container">
+        <!-- 技术线条背景 -->
+        <div class="tech-lines"></div>
+        
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo">
+                <img src="页面素材/1.png" alt="云梯书" style="width: 100px; height: 100px;"/>
+            </div>
+            <div class="logo-text"></div>
+        </div>
+        
+        <!-- 返回首页按钮 -->
+        <button class="back-button" onclick="window.location.href='index.html'">返回首页</button>
+        
+        <!-- 主内容 -->
+        <div class="content">
+            <h1 class="page-title">学生作品</h1>
+            
+            <!-- 作品分类 -->
+            <div class="work-filters">
+                <button class="filter-btn active" data-filter="all">全部作品</button>
+                <button class="filter-btn" data-filter="ai">AI绘画</button>
+                <button class="filter-btn" data-filter="robot">3DONE</button>
+                <button class="filter-btn" data-filter="program">scratch</button>
+                <button class="filter-btn" data-filter="app">trae</button>
+            </div>
+            
+            <!-- 作品网格 -->
+            <div class="works-grid">
+                <!-- 作品1 -->
+                <div class="work-card" data-category="ai">
+                    <div class="work-image">
+                        <img src="页面素材/20.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">花海</h3>
+                        <div class="work-info">
+                            <span>AI绘画</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于即梦AI的花海</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品2 -->
+                <div class="work-card" data-category="ai">
+                    <div class="work-image">
+                        <img src="页面素材/21.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">森林</h3>
+                        <div class="work-info">
+                            <span>AI绘画</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于即梦AI的森林</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品3 -->
+                <div class="work-card" data-category="ai">
+                    <div class="work-image">
+                        <img src="页面素材/22.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">像素合照</h3>
+                        <div class="work-info">
+                            <span>AI绘画</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于即梦AI的像素合照</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品4 -->
+                <div class="work-card" data-category="ai">
+                    <div class="work-image">
+                        <img src="页面素材/23.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">卡通合照</h3>
+                        <div class="work-info">
+                            <span>AI绘画</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于即梦AI的卡通合照</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品5 -->
+                <div class="work-card" data-category="robot">
+                    <div class="work-image">
+                        <img src="页面素材/24.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">异形多面体</h3>
+                        <div class="work-info">
+                            <span>3DONE</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于3DONE的异形多面体，具有独特的形状，可用于设计和展示。</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品6 -->
+                <div class="work-card" data-category="program">
+                    <div class="work-image">
+                        <img src="页面素材/25.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">传染病传播模型</h3>
+                        <div class="work-info">
+                            <span>scratch</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于scratch的传染病传播模型，模拟传染病在人群中的传播过程。</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                <!-- 作品7 -->
+                <div class="work-card" data-category="app">
+                    <div class="work-image">
+                        <img src="页面素材/26.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">网站设计</h3>
+                        <div class="work-info">
+                            <span>trae</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于trae的网站设计，支持用户自定义网站内容、布局和样式。</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品8 -->
+                <div class="work-card" data-category="program">
+                    <div class="work-image">
+                        <img src="页面素材/27.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">无限地图</h3>
+                        <div class="work-info">
+                            <span>scratch</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于scratch的无限地图游戏，玩家可以在地图上移动、探索和发现新的地点。</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 作品9 -->
+                <div class="work-card" data-category="app">
+                    <div class="work-image">
+                        <img src="页面素材/28.png" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">国际象棋</h3>
+                        <div class="work-info">
+                            <span>应用开发</span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="work-description">基于trae的国际象棋游戏，支持玩家对战和在线游戏。</p>
+                        <a href="#" class="view-details">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const workCards = document.querySelectorAll('.work-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // 作品卡片动画
+            workCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+            
+            // 筛选功能
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 更新按钮状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    
+                    // 筛选作品
+                    workCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || filter === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+        
+        // 粒子漩涡特效代码
+        function project3D(x,y,z,vars){
+            var p,d;
+            x-=vars.camX;
+            y-=vars.camY-8;
+            z-=vars.camZ;
+            p=Math.atan2(x,z);
+            d=Math.sqrt(x*x+z*z);
+            x=Math.sin(p-vars.yaw)*d;
+            z=Math.cos(p-vars.yaw)*d;
+            p=Math.atan2(y,z);
+            d=Math.sqrt(y*y+z*z);
+            y=Math.sin(p-vars.pitch)*d;
+            z=Math.cos(p-vars.pitch)*d;
+            var rx1=-1000;
+            var ry1=1;
+            var rx2=1000;
+            var ry2=1;
+            var rx3=0;
+            var ry3=0;
+            var rx4=x;
+            var ry4=z;
+            var uc=(ry4-ry3)*(rx2-rx1)-(rx4-rx3)*(ry2-ry1);
+            var ua=((rx4-rx3)*(ry1-ry3)-(ry4-ry3)*(rx1-rx3))/uc;
+            var ub=((rx2-rx1)*(ry1-ry3)-(ry2-ry1)*(rx1-rx3))/uc;
+            if(!z)z=0.000000001;
+            if(ua>0&&ua<1&&ub>0&&ub<1){
+                return {
+                    x:vars.cx+(rx1+ua*(rx2-rx1))*vars.scale,
+                    y:vars.cy+y/z*vars.scale,
+                    d:(x*x+y*y+z*z)
+                };
+            }else{
+                return { d:-1 };
+            }
+        }
+        function elevation(x,y,z){
+            var dist = Math.sqrt(x*x+y*y+z*z);
+            if(dist && z/dist>=-1 && z/dist <=1) return Math.acos(z / dist);
+            return 0.00000001;
+        }
+        function rgb(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*16);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*16);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*16);
+            return "#"+r.toString(16)+g.toString(16)+b.toString(16);
+        }
+        function interpolateColors(RGB1,RGB2,degree){
+            var w2=degree;
+            var w1=1-w2;
+            return [w1*RGB1[0]+w2*RGB2[0],w1*RGB1[1]+w2*RGB2[1],w1*RGB1[2]+w2*RGB2[2]];
+        }
+        function rgbArray(col){
+            col += 0.000001;
+            var r = parseInt((0.5+Math.sin(col)*0.5)*256);
+            var g = parseInt((0.5+Math.cos(col)*0.5)*256);
+            var b = parseInt((0.5-Math.sin(col)*0.5)*256);
+            return [r, g, b];
+        }
+        function colorString(arr){
+            var r = parseInt(arr[0]);
+            var g = parseInt(arr[1]);
+            var b = parseInt(arr[2]);
+            return "#"+("0" + r.toString(16) ).slice (-2)+("0" + g.toString(16) ).slice (-2)+("0" + b.toString(16) ).slice (-2);
+        }
+        function process(vars){
+            if(vars.points.length<vars.initParticles) for(var i=0;i<5;++i) spawnParticle(vars);
+            var p,d,t;
+            
+            p = Math.atan2(vars.camX, vars.camZ);
+            d = Math.sqrt(vars.camX * vars.camX + vars.camZ * vars.camZ);
+            d -= Math.sin(vars.frameNo / 80) / 25;
+            t = Math.cos(vars.frameNo / 300) / 165;
+            vars.camX = Math.sin(p + t) * d;
+            vars.camZ = Math.cos(p + t) * d;
+            vars.camY = -Math.sin(vars.frameNo / 220) * 15;
+            vars.yaw = Math.PI + p + t;
+            vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+            
+            var t;
+            for(var i=0;i<vars.points.length;++i){
+                
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                d=Math.sqrt(x*x+z*z)/1.0075;
+                t=.1/(1+d*d/5);
+                p=Math.atan2(x,z)+t;
+                vars.points[i].x=Math.sin(p)*d;
+                vars.points[i].z=Math.cos(p)*d;
+                vars.points[i].y+=vars.points[i].vy*t*((Math.sqrt(vars.distributionRadius)-d)*2);
+                if(vars.points[i].y>vars.vortexHeight/2 || d<.25){
+                    vars.points.splice(i,1);
+                    spawnParticle(vars);
+                }
+            }
+        }
+        function drawFloor(vars){
+            
+            var x,y,z,d,point,a;
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y-d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(d/26-vars.frameNo/40),[0,128,32],.5+Math.sin(d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+            vars.ctx.fillStyle = "#82f";
+            for (var i = -25; i <= 25; i += 1) {
+                for (var j = -25; j <= 25; j += 1) {
+                    x = i*2;
+                    z = j*2;
+                    y = -vars.floor;
+                    d = Math.sqrt(x * x + z * z);
+                    point = project3D(x, y+d*d/85, z, vars);
+                    if (point.d != -1) {
+                        size = 1 + 15000 / (1 + point.d);
+                        a = 0.15 - Math.pow(d / 50, 4) * 0.15;
+                        if (a > 0) {
+                            vars.ctx.fillStyle = colorString(interpolateColors(rgbArray(-d/26-vars.frameNo/40),[32,0,128],.5+Math.sin(-d/6-vars.frameNo/8)/2));
+                            vars.ctx.globalAlpha = a;
+                            vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                        }
+                    }
+                }
+            }
+            
+        }
+        function sortFunction(a,b){
+            return b.dist-a.dist;
+        }
+        function draw(vars){
+            vars.ctx.globalAlpha=.15;
+            vars.ctx.fillStyle="#000";
+            vars.ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawFloor(vars);
+            
+            var point,x,y,z,a;
+            for(var i=0;i<vars.points.length;++i){
+                x=vars.points[i].x;
+                y=vars.points[i].y;
+                z=vars.points[i].z;
+                point=project3D(x,y,z,vars);
+                if(point.d != -1){
+                    vars.points[i].dist=point.d;
+                    size=1+vars.points[i].radius/(1+point.d);
+                    d=Math.abs(vars.points[i].y);
+                    a = .8 - Math.pow(d / (vars.vortexHeight/2), 1000) * .8;
+                    vars.ctx.globalAlpha=a>=0&&a<=1?a:0;
+                    vars.ctx.fillStyle=rgb(vars.points[i].color);
+                    if(point.x>-1&&point.x<vars.canvas.width&&point.y>-1&&point.y<vars.canvas.height)vars.ctx.fillRect(point.x-size/2,point.y-size/2,size,size);
+                }
+            }
+            vars.points.sort(sortFunction);
+        }
+        function spawnParticle(vars){
+         
+            var p,ls;
+            pt={};
+            p=Math.PI*2*Math.random();
+            ls=Math.sqrt(Math.random()*vars.distributionRadius);
+            pt.x=Math.sin(p)*ls;
+            pt.y=-vars.vortexHeight/2;
+            pt.vy=vars.initV/20+Math.random()*vars.initV;
+            pt.z=Math.cos(p)*ls;
+            pt.radius=200+800*Math.random();
+            pt.color=pt.radius/1000+vars.frameNo/250;
+            vars.points.push(pt);
+        }
+        function frame(vars) {
+            if(vars === undefined){
+                var vars={};
+                vars.canvas = document.querySelector("canvas");
+                vars.ctx = vars.canvas.getContext("2d");
+                vars.canvas.width = document.body.clientWidth;
+                vars.canvas.height = document.body.clientHeight;
+                window.addEventListener("resize", function(){
+                    vars.canvas.width = document.body.clientWidth;
+                    vars.canvas.height = document.body.clientHeight;
+                    vars.cx=vars.canvas.width/2;
+                    vars.cy=vars.canvas.height/2;
+                }, true);
+                vars.frameNo=0;
+         
+                vars.camX = 0;
+                vars.camY = 0;
+                vars.camZ = -14;
+                vars.pitch = elevation(vars.camX, vars.camZ, vars.camY) - Math.PI / 2;
+                vars.yaw = 0;
+                vars.cx=vars.canvas.width/2;
+                vars.cy=vars.canvas.height/2;
+                vars.bounding=10;
+                vars.scale=500;
+                vars.floor=26.5;
+         
+                vars.points=[];
+                vars.initParticles=700;
+                vars.initV=.01;
+                vars.distributionRadius=800;
+                vars.vortexHeight=25;
+            }
+            vars.frameNo++;
+            requestAnimationFrame(function() {
+                frame(vars);
+            });
+            process(vars);
+            draw(vars);
+        }
+        // 页面加载后启动特效
+        document.addEventListener('DOMContentLoaded', function() {
+            frame();
+        });
+    </script>
+</body>
+</html>
